@@ -503,6 +503,13 @@ def photo(k):
     for dd in ('wm', 'ph'):
         f = os.path.join(SCR, dd, k + '.jpg')
         if os.path.exists(f): return f
+import urllib.parse
+PLQ = {"bus": None, "HOTEL": "Twenty One Whitfield Hong Kong", "vp": "Victoria Park Hong Kong", "ts": "Times Square Causeway Bay", "ck1": "289 Hennessy Road Wan Chai 糯米糍, Hong Kong", "sf1": "Wan Chai Ferry Pier, Hong Kong", "cc": "Hong Kong Space Museum", "av": "Avenue of Stars Hong Kong", "k11": "K11 MUSEA", "rw": "DarkSide Rosewood Hong Kong", "ods": "https://www.google.com/maps/place/%EC%9B%90+%EB%94%A4%EC%84%AC/@22.3254818,114.1691477,17z/data=!4m6!3m5!1s0x340400c98b993365:0x428cda09a5ae60ea!8m2!3d22.3254818!4d114.1691477!16s%2Fg%2F11c2l7w_d8", "dl1": "Hong Kong Disneyland", "ms": "Main Street USA Hong Kong Disneyland", "fz": "World of Frozen Hong Kong Disneyland", "mm2": "Mystic Manor Hong Kong Disneyland", "cs": "Castle of Magical Dreams Hong Kong Disneyland", "ow": "Hong Kong Observation Wheel", "ptl": "Peak Tram Garden Road Lower Terminus", "pk1": "Victoria Peak Hong Kong", "lug": "Lugard Road Hong Kong", "bs1": "Bakehouse Soho Central, Hong Kong", "tk": "Tai Kwun Hong Kong", "mmt": "Man Mo Temple Hong Kong", "kt": "Kennedy Town Praya Hong Kong", "ot": "Azure 80 Ocean Terminal Hong Kong", "tm1": "Temple Street Night Market, Hong Kong", "yc1": "Yick Cheong Building Quarry Bay", "qb": "Quarry Bay Park Hong Kong", "lg1": "Lee Garden One Causeway Bay", "fm": "Revive Spa Holistic Wellness 3 Matheson Street Causeway Bay", "lm": "Ladies' Market Mong Kok"}
+def PLOC(k, nm):
+    q = PLQ.get(k, 'x')
+    if q is None: q = 'Hong Kong International Airport Terminal 1' if '공항' in nm else 'x'
+    if q == 'x': return None
+    return q if q.startswith('http') else 'https://www.google.com/maps/search/?api=1&query=' + urllib.parse.quote(q)
 def build_places(d, page):
     global s, DC
     s = prs.slides.add_slide(BL); DC = DAYC[d['no']]
@@ -528,7 +535,11 @@ def build_places(d, page):
                 rect(x, y, CWp, PH, tint(DC, 0.12)); tb(x, y + PH / 2 - 4, CWp, 8, [[('호텔 도착 · 짐 맡기고 출발' if ph == 'HOTEL' else ('사진 없음 · 예약 불가 · 입구 번호표' if '원딤섬' in nm else '사진 없음 · 가게 미정'), 8, SEC)]], align=PP_ALIGN.CENTER, margin=0.3)
         badge(x + 5, y + 5, 6.5, num, RED if dec else DC, size=8.5)
         ty = y + (PH + 2 if not dec else CHp - 19)
-        if not dec: tb(x + 2, ty, CWp - 4, 7, [[(nm, 11, NAVY, F_MED)]], margin=0.3)
+        lu = PLOC(ph, nm) if not dec else None
+        if not dec:
+            wu = sum(1 if ord(ch) > 0x2E80 else 0.55 for ch in nm + ('  (위치)' if lu else ''))
+            fs = next((z for z in (11, 10, 9, 8) if wu * z * 0.36 <= CWp - 5), 7.5)
+            tb(x + 2, ty, CWp - 4, 7, [[(nm, fs, NAVY, F_MED)] + ([(' (', fs - 1.5, SEC), ('위치', fs - 1.5, NAVY, F_REG, lu), (')', fs - 1.5, SEC)] if lu else [])], margin=0.3)
         if not dec: tb(x + 2, ty + 6.5, CWp - 4, 9, [[(sub, 7.5, SEC)]], margin=0.3)
         if c_ < cols - 1 and i < n - 1:
             polyline([(x + CWp + 1.2, y + CHp / 2), (x + CWp + G - 1.2, y + CHp / 2)], DC, 1.6, arrow=True)
