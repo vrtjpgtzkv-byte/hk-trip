@@ -6,11 +6,11 @@
 ## 수정 방법 (저장소만으로 가능)
 준비: Python (python-pptx · Pillow · lxml · PyMuPDF), LibreOffice, Noto Sans KR 폰트
 
-1. `src/days_v57.py` (최신 버전 파일) 에서 일정(sch) · 장소(places) · 지도 핀(pins) · 동선(segs) 수정
+1. `src/days_v58.py` (최신 버전 파일) 에서 일정(sch) · 장소(places) · 지도 핀(pins) · 동선(segs) 수정
    - 1쪽 권역 종합도는 `src/overview_v55.py` (권역) · `src/ov_labels_v55.py` (라벨)
-   - 새 버전은 `days_v57.py` → `days_v58.py`, `build_v57.py` → `build_v58.py` 로 복사 후 파일 안 버전명 변경
+   - 새 버전은 `days_v58.py` → `days_v58.py`, `build_v58.py` → `build_v58.py` 로 복사 후 파일 안 버전명 변경
    - `src/phc/` · `src/out/` 폴더가 없으면 먼저 만들 것 (gitignore 대상)
-2. `python src/build_v57.py` → `src/out/홍콩 방문 일정_YYMMDD_vX-Y.pptx`
+2. `python src/build_v58.py` → `src/out/홍콩 방문 일정_YYMMDD_vX-Y.pptx`
 3. `soffice --headless --convert-to pdf --outdir src/out "src/out/<pptx>"`
 4. `python src/make_html.py "src/out/<pdf>"` → 루트 `index.html` 덮어쓰기 (구글지도 링크 포함)
 5. `itinerary.md` 도 같은 내용으로 수정 → commit · push → 1~2분 뒤 같은 주소에 반영
